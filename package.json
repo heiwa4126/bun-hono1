@@ -3,9 +3,10 @@
 	"scripts": {
 		"start": "bun run src/index.ts",
 		"dev": "bun run --hot src/index.ts",
-		"format": "oxfmt",
-		"lint": "oxlint",
-		"check": "oxfmt && oxlint --fix",
+		"format": "bun fmt",
+		"lint": "bun check --no-script",
+		"check": "bun fmt && bun check --no-script",
+		"lint-tsc": "tsc --noEmit",
 		"build": "bun build ./src/index.ts --outfile ./dist/index.js --minify --target bun",
 		"build-es:1": "esbuild ./src/index.ts --bundle --format=esm --target=esnext --outfile=./tmp/index.js --external:bun:ffi",
 		"build-es:2": "bun build ./tmp/index.js --outfile ./dist/index.js --minify --target bun",
